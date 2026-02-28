@@ -1,0 +1,97 @@
+menu "SD SPI Example Configuration"
+
+    config EXAMPLE_FORMAT_IF_MOUNT_FAILED
+        bool "Format the card if mount failed"
+        default y
+        help
+            If this config item is set, format_if_mount_failed will be set to true and the card will be formatted if
+            the mount has failed.
+
+    config EXAMPLE_PIN_MOSI
+        int "MOSI GPIO number"
+        default 15 if IDF_TARGET_ESP32
+        default 35 if IDF_TARGET_ESP32S2
+        default 4 if IDF_TARGET_ESP32S3
+        default 5  if IDF_TARGET_ESP32H2
+        default 36 if IDF_TARGET_ESP32P4
+        default 4  # C3 and others
+
+    config EXAMPLE_PIN_MISO
+        int "MISO GPIO number"
+        default 2 if IDF_TARGET_ESP32
+        default 37 if IDF_TARGET_ESP32S2
+        default 5 if IDF_TARGET_ESP32S3
+        default 0  if IDF_TARGET_ESP32H2
+        default 47 if IDF_TARGET_ESP32P4
+        default 6  # C3 and others
+
+    config EXAMPLE_PIN_CLK
+        int "CLK GPIO number"
+        default 14 if IDF_TARGET_ESP32
+        default 36 if IDF_TARGET_ESP32S2
+        default 2 if IDF_TARGET_ESP32S3
+        default 4  if IDF_TARGET_ESP32H2
+        default 53 if IDF_TARGET_ESP32P4
+        default 5  # C3 and others
+
+    config EXAMPLE_PIN_CS
+        int "CS GPIO number"
+        default 13 if IDF_TARGET_ESP32
+        default 34 if IDF_TARGET_ESP32S2
+        default 8 if IDF_TARGET_ESP32S3
+        default 33 if IDF_TARGET_ESP32P4
+        default 1  # C3 and others
+
+endmenu
+
+menu "UART Logger Configuration"
+
+    config LOGGER_UART_TX_PIN
+        int "UART TX GPIO number"
+        default 17
+        help
+            GPIO pin for UART transmit. Normally not used for logging
+            (only receiving), but needed for UART initialization.
+
+    config LOGGER_UART_RX_PIN
+        int "UART RX GPIO number"
+        default 16
+        help
+            GPIO pin for UART receive. Connect this pin to the TX pin
+            of the target board you want to monitor.
+
+    config LOGGER_UART_BAUD_RATE
+        int "UART Baud Rate"
+        default 115200
+        help
+            Baud rate for the monitored UART. Must match the target board's
+            UART output baud rate. Common values: 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600.
+
+    config LOGGER_FLUSH_INTERVAL_MS
+        int "SD card flush interval (ms)"
+        default 2000
+        range 500 30000
+        help
+            How often buffered data is flushed to the SD card.
+            Lower values reduce data loss risk but may affect performance.
+            Recommended: 1000-5000 ms.
+
+    config LOGGER_MAX_FILE_SIZE_KB
+        int "Maximum log file size (KB)"
+        default 4096
+        range 64 65536
+        help
+            When a log file reaches this size, a new file is created automatically.
+            Set to a reasonable value to keep files manageable.
+            Default: 4096 KB (4 MB). Range: 64 KB - 64 MB.
+
+    config LOGGER_LED_GPIO
+        int "RGB LED GPIO number (WS2812)"
+        default 38
+        help
+            GPIO pin for the onboard WS2812 RGB LED.
+            ESP32-S3-DevKitC-1: GPIO48 (most versions).
+            Some clones or variants may use GPIO38.
+            Set to -1 to disable LED status indicator.
+
+endmenu

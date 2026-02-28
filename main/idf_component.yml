@@ -1,0 +1,5 @@
+dependencies:
+  sd_card:
+    path: ${IDF_PATH}/examples/storage/sd_card/sdmmc/components/sd_card
+  espressif/led_strip:
+    version: "^2.0.0"
